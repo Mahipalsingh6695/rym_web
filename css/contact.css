@@ -33,6 +33,64 @@
     color: var(--primary);
     flex-shrink: 0;
 }
+
+.contact-billboard { margin-bottom: 32px; }
+.billboard-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+.billboard-card {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    min-height: 260px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--card-shadow);
+}
+.billboard-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.billboard-card-overlay {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    padding: 18px 20px;
+    border-radius: 22px;
+    background: rgba(26,26,46,0.76);
+    backdrop-filter: blur(10px);
+    color: #fff;
+}
+.billboard-card-overlay span {
+    display: inline-flex;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(245,166,35,0.18);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.billboard-card-overlay h4 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+.billboard-card-overlay p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.7;
+}
+.billboard-card-small { min-height: 320px; }
 .contact-item strong {
     font-size: 0.9rem;
     font-weight: 600;
@@ -139,6 +197,7 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
     .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+    .billboard-grid  { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
     .contact-section     { padding: 60px 0; }
@@ -146,4 +205,5 @@
     .form-row            { grid-template-columns: 1fr; }
     .map-section         { padding: 0 0 48px; }
     .map-placeholder     { height: 220px; }
+    .billboard-grid      { grid-template-columns: 1fr; }
 }
