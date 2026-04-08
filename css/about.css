@@ -1,0 +1,224 @@
+/* ============================================================
+   RYM — about.css
+   About page: mission, values, team, story
+   ============================================================ */
+
+/* ---------- Mission Section ---------- */
+.mission-section { padding: 100px 0; background: var(--white); }
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+.mission-text h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+.mission-text p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 16px;
+}
+.mission-highlight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    border-radius: var(--radius-lg);
+    background: rgba(245,166,35,0.06);
+    border-left: 3px solid var(--primary);
+    margin-top: 28px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text);
+    font-style: italic;
+}
+
+.mission-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.mission-stat-box {
+    padding: 28px 20px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    border: 1px solid var(--border-light);
+    background: var(--card-bg);
+    transition: all var(--transition);
+}
+.mission-stat-box:hover {
+    border-color: rgba(245,166,35,0.25);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-3px);
+}
+.mission-stat-box:nth-child(1) { background: rgba(245,166,35,0.04); }
+.mission-stat-box:nth-child(4) { background: rgba(245,166,35,0.04); }
+.mission-stat-box .big-num {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 6px;
+}
+.mission-stat-box span {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* ---------- Values Section ---------- */
+.values-section { padding: 100px 0; background: var(--off-white); }
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.value-card {
+    padding: 36px 28px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    background: var(--card-bg);
+    transition: all var(--transition);
+}
+.value-card:hover {
+    border-color: rgba(245,166,35,0.2);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-4px);
+}
+.value-icon {
+    font-size: 2.4rem;
+    margin-bottom: 16px;
+}
+.value-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+.value-card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+/* ---------- Timeline / Story ---------- */
+.story-section { padding: 100px 0; background: var(--white); }
+.timeline {
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 40px;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--primary), rgba(245,166,35,0.1));
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-dot {
+    position: absolute;
+    left: -34px; top: 4px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 3px rgba(245,166,35,0.25);
+}
+.timeline-year {
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+.timeline-item h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+.timeline-item p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+/* ---------- Team Section ---------- */
+.team-section { padding: 100px 0; background: var(--off-white); }
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+.team-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    transition: all var(--transition);
+    text-align: center;
+}
+.team-card:hover {
+    border-color: rgba(245,166,35,0.2);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-4px);
+}
+.team-avatar {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, rgba(245,166,35,0.1), rgba(245,124,35,0.05));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+.team-info   { padding: 20px 16px; }
+.team-info h4 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+.team-info span {
+    font-size: 0.82rem;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    .mission-grid   { grid-template-columns: 1fr; gap: 40px; }
+    .values-grid    { grid-template-columns: repeat(2, 1fr); }
+    .team-grid      { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .mission-section,
+    .values-section,
+    .story-section,
+    .team-section   { padding: 60px 0; }
+    .values-grid    { grid-template-columns: 1fr; }
+    .team-grid      { grid-template-columns: repeat(2, 1fr); }
+    .mission-visual { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+    .team-grid      { grid-template-columns: 1fr; }
+}

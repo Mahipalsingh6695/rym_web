@@ -1,0 +1,127 @@
+/* ============================================================
+   RYM — industries.css
+   Industries grid and industry detail cards
+   ============================================================ */
+
+/* ---------- Industries Grid ---------- */
+.industries-section { padding: 100px 0; background: var(--white); }
+
+.industries-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.industry-card {
+    padding: 32px 24px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    background: var(--card-bg);
+    transition: all var(--transition);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.industry-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0);
+    transition: transform var(--transition);
+}
+.industry-card:hover {
+    border-color: rgba(245,166,35,0.2);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-4px);
+}
+.industry-card:hover::after { transform: scaleX(1); }
+
+.industry-icon { font-size: 2.5rem; margin-bottom: 16px; }
+.industry-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+.industry-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* ---------- Industry Detail Section ---------- */
+.industry-detail { padding: 100px 0; background: var(--off-white); }
+.industry-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+.industry-detail-card {
+    padding: 36px 32px;
+    border-radius: var(--radius-xl);
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    transition: all var(--transition);
+}
+.industry-detail-card:hover {
+    border-color: rgba(245,166,35,0.2);
+    box-shadow: var(--card-shadow-hover);
+}
+.industry-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.industry-detail-icon {
+    font-size: 2.2rem;
+    width: 56px; height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    background: rgba(245,166,35,0.08);
+    flex-shrink: 0;
+}
+.industry-detail-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+}
+.industry-detail-card > p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+.industry-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.industry-tag {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--primary);
+    background: rgba(245,166,35,0.08);
+    border: 1px solid rgba(245,166,35,0.15);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    .industries-grid       { grid-template-columns: repeat(2, 1fr); }
+    .industry-detail-grid  { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .industries-section,
+    .industry-detail       { padding: 60px 0; }
+    .industries-grid       { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+    .industries-grid       { grid-template-columns: 1fr; }
+}
